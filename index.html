@@ -36,8 +36,8 @@ body{
 .burbujas span{position:absolute;top:-40px;border-radius:50%;opacity:.8;animation:cae linear infinite;box-shadow:0 0 8px rgba(255,255,255,.9)}
 @keyframes sube{to{transform:translateY(-125vh) translateX(30px)}}
 @keyframes cae{from{transform:translateY(-10vh)}to{transform:translateY(115vh) translateX(40px)}}
-main{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:40px 18px 50px}
-.cabeza{text-align:center;margin-bottom:22px}
+main{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:92px 18px 60px}
+.cabeza{text-align:center;margin:0 auto 18px;padding:18px 18px 16px;border-radius:26px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 34px -20px rgba(120,90,180,.45)}
 .paleta{display:flex;justify-content:center;gap:7px;margin-bottom:14px}
 .paleta i{width:20px;height:20px;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.08);animation:salta 2s ease-in-out infinite}
 .paleta i:nth-child(2){animation-delay:.15s}.paleta i:nth-child(3){animation-delay:.3s}.paleta i:nth-child(4){animation-delay:.45s}.paleta i:nth-child(5){animation-delay:.6s}.paleta i:nth-child(6){animation-delay:.75s}.paleta i:nth-child(7){animation-delay:.9s}
@@ -85,7 +85,7 @@ label{display:block;font-size:13px;font-weight:700;color:var(--suave);margin:10p
 
 /* ---------- Revelación ---------- */
 .revela{text-align:center}
-.hola{font-family:Fredoka,sans-serif;font-size:22px;color:var(--suave)}
+.hola{font-family:Fredoka,sans-serif;font-size:22px;color:var(--suave);display:inline-block;padding:10px 26px 12px;border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hola strong{display:block;font-size:clamp(34px,8vw,48px);color:var(--tinta);font-weight:700}
 .globo-zona{height:320px;position:relative;margin:6px auto 0;width:240px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:height .7s .2s}
 .globo-zona .aura{position:absolute;left:50%;top:62%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;
@@ -211,15 +211,15 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
 
   /* Colores conocidos: [color fuerte, fondo suave, emoji, texto oscuro sobre él] */
   const COLORES = {
-    "rojo": ["#e53950", "#ffe1e5", "🍓"], "rosado": ["#ff7aa2", "#ffe6ef", "🌸"], "rosa": ["#ff7aa2", "#ffe6ef", "🌸"],
-    "fucsia": ["#e0368f", "#ffe0f0", "💖"], "coral": ["#ff7f6e", "#ffe7e2", "🪸"], "naranja": ["#ff9a3c", "#fff0e0", "🍊"],
-    "amarillo": ["#f5c400", "#fff8d6", "🍋", 1], "dorado": ["#d4a537", "#fbf1d6", "⭐"], "verde": ["#3fb877", "#e0f7ea", "🍀"],
+    "rojo": ["#e53950", "#ffe1e5", "🎅"], "rosado": ["#ff7aa2", "#ffe6ef", "🎀"], "rosa": ["#ff7aa2", "#ffe6ef", "🎀"],
+    "fucsia": ["#e0368f", "#ffe0f0", "💖"], "coral": ["#ff7f6e", "#ffe7e2", "🪸"], "naranja": ["#ff9a3c", "#fff0e0", "🧡"],
+    "amarillo": ["#f5c400", "#fff8d6", "🌟", 1], "dorado": ["#d4a537", "#fbf1d6", "⭐"], "verde": ["#3fb877", "#e0f7ea", "🎄"],
     "verde limon": ["#a6cc2e", "#f2f9d9", "🍏", 1], "menta": ["#6fd6b0", "#e2f8f0", "🌿", 1], "turquesa": ["#24b5ad", "#dcf5f3", "🦋"],
-    "celeste": ["#5ec2f2", "#e1f4fd", "🩵", 1], "azul": ["#3f86f0", "#e1edfd", "🫐"], "morado": ["#9b5de5", "#efe5fc", "🍇"],
-    "lila": ["#b79cf2", "#f1ebfd", "💜"], "violeta": ["#8f63e8", "#ede6fc", "🔮"], "blanco": ["#ffffff", "#f4f4f8", "🤍", 1],
+    "celeste": ["#5ec2f2", "#e1f4fd", "❄️", 1], "azul": ["#3f86f0", "#e1edfd", "💙"], "morado": ["#9b5de5", "#efe5fc", "💜"],
+    "lila": ["#b79cf2", "#f1ebfd", "💜"], "violeta": ["#8f63e8", "#ede6fc", "🔮"], "blanco": ["#ffffff", "#f4f4f8", "⛄", 1],
     "negro": ["#2c2c34", "#ececf0", "🖤"], "marron": ["#9a6a4f", "#f4e9e2", "🍫"], "cafe": ["#9a6a4f", "#f4e9e2", "☕"],
     "beige": ["#dcc6a3", "#f8f1e6", "🥐", 1], "crema": ["#efdcb8", "#fbf5ea", "🍦", 1], "gris": ["#9aa0ad", "#eef0f3", "🩶"],
-    "plateado": ["#b9bec8", "#f1f3f6", "✨", 1], "vino": ["#97283f", "#f6e2e6", "🍷"], "durazno": ["#ffb48a", "#fff0e6", "🍑", 1],
+    "plateado": ["#b9bec8", "#f1f3f6", "🔔", 1], "vino": ["#97283f", "#f6e2e6", "🍷"], "durazno": ["#ffb48a", "#fff0e6", "🍑", 1],
     "verde agua": ["#7fd9c9", "#e4f8f4", "💧", 1], "azul marino": ["#1f3f7a", "#e2e8f4", "⚓"], "multicolor": ["#9b7bff", "#f0ebff", "🌈"]
   };
   const SUGERIDOS = ["Rojo", "Rosado", "Naranja", "Amarillo", "Verde", "Celeste", "Azul", "Morado", "Blanco", "Dorado", "Marrón", "Fucsia", "Turquesa", "Lila", "Negro", "Plateado"];
@@ -280,6 +280,7 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
   }
 
   /* ---- ¿Invitado u organizador? ---- */
+  addEventListener("hashchange", () => location.reload());
   const hash = location.hash.slice(1);
   if (hash) {
     try {
