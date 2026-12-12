@@ -314,7 +314,7 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
         g.addColorStop(0, `rgba(255,255,255,${.95 * (1 - t)})`); g.addColorStop(.35, `rgba(255,244,214,${.5 * (1 - t)})`); g.addColorStop(1, "rgba(255,255,255,0)");
         x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, W, H);
       }
-      for (const [ini, dur, max, grosor, col] of [[0, 46, 330, 12, op.anillo], [7, 50, 260, 4, op.anillo2], [14, 54, 400, 2, op.anillo]]) {
+      for (const [ini, dur, max, grosor, col] of [[0, 34, 170, 10, op.anillo], [6, 38, 135, 4, op.anillo2], [12, 42, 215, 2, op.anillo]]) {
         const t = (f - ini) / dur; if (t <= 0 || t >= 1) continue;
         const e = 1 - Math.pow(1 - t, 3);
         x.globalAlpha = (1 - t) * .9; x.strokeStyle = col; x.lineWidth = grosor * (1 - t) + .5;
