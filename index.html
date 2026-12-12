@@ -30,8 +30,10 @@ body{
 }
 .fondo{position:fixed;inset:0;z-index:0;background:url(fondo-movil.webp) center/cover no-repeat;transition:filter 1s}
 @media (min-aspect-ratio:4/5){.fondo{background-image:url(fondo-pc.webp)}}
-.tinte{position:fixed;inset:0;z-index:0;background:var(--c2);opacity:0;transition:opacity 1.2s;mix-blend-mode:multiply}
-.tinte.ver{opacity:.55}
+.ico{height:1.35em;width:auto;vertical-align:-.32em;margin-right:.4em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+.ico.solo{margin:0 .25em}
+.halo-color{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(60% 42% at 50% 46%,var(--c2) 0%,transparent 72%)}
+.halo-color.ver{opacity:.95}
 .burbujas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .burbujas span{position:absolute;top:-40px;border-radius:50%;opacity:.8;animation:cae linear infinite;box-shadow:0 0 8px rgba(255,255,255,.9)}
 @keyframes sube{to{transform:translateY(-125vh) translateX(30px)}}
@@ -95,21 +97,33 @@ label{display:block;font-size:13px;font-weight:700;color:var(--suave);margin:10p
 .esfera img{width:100%;display:block;filter:drop-shadow(0 18px 22px rgba(150,110,190,.35))}
 .esfera b{position:absolute;left:0;right:0;top:57%;text-align:center;font:700 70px/1 Fredoka,sans-serif;color:#fff;text-shadow:0 3px 14px rgba(140,90,180,.55)}
 @keyframes columpio{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.globo-zona.reventado{height:30px;pointer-events:none}
-.globo-zona.reventado .esfera{animation:revienta .35s forwards}
+.globo-zona:focus{outline:none}
+.globo-zona.carga .esfera{animation:tiembla .42s cubic-bezier(.36,.07,.19,.97) both}
+.globo-zona.carga .esfera img{filter:brightness(1.25) drop-shadow(0 0 26px rgba(255,255,255,.95)) drop-shadow(0 0 40px var(--c));transition:filter .4s}
+@keyframes tiembla{10%,90%{transform:rotate(-2deg) scale(1.02)}20%,80%{transform:rotate(4deg) scale(1.05)}30%,50%,70%{transform:rotate(-7deg) scale(1.08)}40%,60%{transform:rotate(7deg) scale(1.1)}}
+.globo-zona.reventado{height:10px;pointer-events:none;transition:height .8s cubic-bezier(.6,0,.2,1) .35s}
+.globo-zona.reventado .esfera{animation:none;opacity:0;transform:scale(1.3);transition:opacity .12s,transform .12s}
 .globo-zona.reventado .aura{opacity:0;transition:opacity .3s}
-@keyframes revienta{50%{transform:scale(1.15)}100%{transform:scale(1.5);opacity:0}}
-.salpica{position:fixed;left:50%;top:38%;width:10px;height:10px;border-radius:50%;background:var(--c);transform:translate(-50%,-50%) scale(0);z-index:4;pointer-events:none;opacity:.9}
-.salpica.ya{animation:salpica .9s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes salpica{60%{opacity:.75}100%{transform:translate(-50%,-50%) scale(140);opacity:0}}
 .toca{font-weight:800;color:var(--suave);animation:pulso 1.6s infinite}
 @keyframes pulso{50%{opacity:.45}}
-.resultado{opacity:0;transform:scale(.9);transition:.8s cubic-bezier(.2,1.3,.4,1) .15s;margin-top:0;pointer-events:none}
-.resultado.ver{opacity:1;transform:none;pointer-events:auto}
-.mancha{width:210px;height:210px;margin:0 auto 18px;background:var(--c);border-radius:42% 58% 63% 37%/45% 41% 59% 55%;display:grid;place-items:center;
+.resultado{opacity:0;margin-top:0;pointer-events:none}
+.resultado.ver{pointer-events:auto;animation:entra 1s cubic-bezier(.2,1.15,.3,1) .5s forwards}
+@keyframes entra{from{opacity:0;transform:translateY(60px) scale(.9);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.resultado.ver .mancha{animation:aparece-mancha .9s cubic-bezier(.2,1.6,.4,1) .85s both,gota 6s ease-in-out 2s infinite}
+@keyframes aparece-mancha{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.mancha{position:relative;overflow:hidden}
+.mancha::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:destello-m 3.6s ease-in-out 1.8s infinite}
+@keyframes destello-m{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+.letra{display:inline-block;opacity:0;transform:translateY(34px) rotate(-10deg) scale(.5);animation:letra .7s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes letra{to{opacity:1;transform:none}}
+.resultado.ver .lleva,.resultado.ver .detalles,.resultado.ver .mensaje,.resultado.ver .secreto{animation:sube-suave .7s ease-out both}
+.resultado.ver .lleva{animation-delay:1.6s}.resultado.ver .detalles{animation-delay:1.75s}.resultado.ver .mensaje{animation-delay:1.85s}.resultado.ver .secreto{animation-delay:1.95s}
+@keyframes sube-suave{from{opacity:0;transform:translateY(14px)}}
+.mancha{width:200px;height:210px;margin:0 auto 18px;background:var(--c);border-radius:42% 58% 63% 37%/45% 41% 59% 55%;display:grid;place-items:center;
   box-shadow:0 24px 50px -18px var(--c),inset -14px -16px 30px rgba(0,0,0,.1),inset 12px 12px 26px rgba(255,255,255,.35);animation:gota 6s ease-in-out infinite;border:1px solid rgba(0,0,0,.06)}
 @keyframes gota{50%{border-radius:58% 42% 40% 60%/55% 60% 40% 45%}}
-.mancha span{font-size:62px}
+.mancha-ico{width:96px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));animation:flota 3.2s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px) rotate(6deg)}}
 .te-toco{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--suave)}
 .color-nombre{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(52px,15vw,86px);line-height:1.05;margin:4px 0 10px;color:var(--cfuerte,var(--c));word-break:break-word}
 .lleva{font-size:18px;font-weight:700;line-height:1.5}
@@ -123,9 +137,8 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
 </head>
 <body>
 <div class="fondo" aria-hidden="true"></div>
-<div class="tinte" id="tinte" aria-hidden="true"></div>
+<div class="halo-color" id="halo" aria-hidden="true"></div>
 <div class="burbujas" id="burbujas" aria-hidden="true"></div>
-<div class="salpica" id="salpica"></div>
 <canvas id="confeti"></canvas>
 <main>
   <!-- ===== Vista del invitado ===== -->
@@ -135,16 +148,16 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
     <div class="globo-zona" id="globo" role="button" tabindex="0" aria-label="Abrir la esfera">
       <div class="aura"></div><div class="esfera"><img src="esfera.webp" alt="Esfera navideña"><b>?</b></div>
     </div>
-    <p class="toca" id="toca">Toca la esfera para descubrir tu color 🎄</p>
+    <p class="toca" id="toca">Toca la esfera para descubrir tu color</p>
     <div class="resultado" id="resultado">
       <div class="tarjeta">
-        <div class="mancha"><span id="rEmoji">🎨</span></div>
+        <div class="mancha"><img id="rEmoji" class="mancha-ico" src="ico/estrella.webp" alt=""></div>
         <p class="te-toco">Tu color es</p>
         <div class="color-nombre" id="rColor"></div>
         <p class="lleva" id="rLleva"></p>
         <div class="detalles" id="rDetalles"></div>
         <p class="mensaje" id="rMensaje"></p>
-        <p class="secreto">🤫 Guárdalo en secreto hasta el día de la reunión</p>
+        <p class="secreto"><img class="ico" src="ico/candado.webp" alt="">Guárdalo en secreto hasta el día de la reunión</p>
       </div>
     </div>
   </section>
@@ -158,11 +171,11 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
     <div class="cabeza">
       <div class="paleta"><i style="background:#ff7aa2"></i><i style="background:#ffa24c"></i><i style="background:#f5c400"></i><i style="background:#4cc38a"></i><i style="background:#4aa8ff"></i><i style="background:#9b7bff"></i><i style="background:#ff9ee0"></i></div>
       <h1><span class="arcoiris">Navidad de Colores</span></h1>
-      <p class="sub">🎄 Cada invitado recibe su enlace y descubre el color que le tocó</p>
+      <p class="sub">Cada invitado recibe su enlace y descubre el color que le tocó</p>
     </div>
 
     <div class="tarjeta" id="pasoArmar">
-      <h2>Arma el sorteo 🎄</h2>
+      <h2><img class="ico" src="ico/regalo.webp" alt="">Arma el sorteo</h2>
       <p class="ayuda">Escribe los invitados y los colores. El programa los reparte al azar y te da un enlace por persona para mandar por WhatsApp. Cada quien solo ve su color.</p>
 
       <div class="paso"><b style="background:#ff7aa2">1</b>Invitados</div>
@@ -185,21 +198,21 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
       <label for="lleva">¿Qué lleva cada uno?</label><input id="lleva" value="bocaditos y un detalle para compartir">
       <label for="mensaje">Mensaje para todos</label><input id="mensaje" maxlength="160" placeholder="¡Ven con algo de tu color también!">
 
-      <button class="boton" id="btnSortear">🎁 Repartir colores y crear enlaces</button>
+      <button class="boton" id="btnSortear"><img class="ico" src="ico/estrella.webp" alt="">Repartir colores y crear enlaces</button>
     </div>
 
     <div class="tarjeta oculto" id="pasoEnviar">
-      <h2>Envía cada enlace 💌</h2>
+      <h2><img class="ico" src="ico/pin.webp" alt="">Envía cada enlace</h2>
       <p class="ayuda">Cada botón abre WhatsApp con el mensaje listo. Mándale a cada persona solo el suyo.</p>
       <ul class="lista" id="lista"></ul>
-      <button class="boton sec" id="btnVer">👀 Ver qué color le tocó a cada uno</button>
+      <button class="boton sec" id="btnVer">Ver qué color le tocó a cada uno</button>
       <div class="resumen oculto" id="resumen"></div>
-      <div class="aviso">💾 Todo queda guardado en este navegador: si cierras la página, al volver los enlaces siguen aquí.</div>
+      <div class="aviso">Todo queda guardado en este navegador: si cierras la página, al volver los enlaces siguen aquí.</div>
       <button class="boton sec" id="btnRespaldo">Descargar respaldo de los enlaces</button>
       <button class="boton sec" id="btnNuevo">Hacer un sorteo nuevo</button>
     </div>
   </section>
-  <p class="pie">🎄 Feliz Navidad llena de color</p>
+  <p class="pie"><img class="ico" src="ico/copo.webp" alt="">Feliz Navidad llena de color<img class="ico solo" src="ico/copo.webp" alt=""></p>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -261,21 +274,86 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
     }
   }
 
-  function confeti(cols) {
-    const c = $("confeti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
-    const ps = Array.from({ length: 180 }, () => ({
-      x: c.width / 2, y: c.height * .33, vx: (Math.random() - .5) * 15, vy: -Math.random() * 14 - 4,
-      r: Math.random() * 6 + 3, a: Math.random() * 6, va: (Math.random() - .5) * .4, col: cols[azar(cols.length)], forma: azar(2)
+  function mezclaColor(hex, con, t) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+    const h = v => parseInt(v, 16), a = [1, 3, 5].map(i => h(hex.substr(i, 2))), b = [1, 3, 5].map(i => h(con.substr(i, 2)));
+    return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+
+  /* Estallido: destello, ondas, cristales/chispas y lluvia de confeti y copos.
+     op = { cx, cy, cristales: [colores], tono: [colores lluvia], anillo, anillo2, copos: color de copo } */
+  function estallido(op) {
+    const c = $("confeti"), x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+    const W = innerWidth, H = innerHeight, cx = op.cx, cy = op.cy;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const R = (a, b) => a + Math.random() * (b - a);
+    const cristales = Array.from({ length: 56 }, () => {
+      const ang = R(0, Math.PI * 2), v = R(4, 15), s = R(5, 15);
+      return { x: cx, y: cy, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 3, a: R(0, 6), va: R(-.3, .3), col: op.cristales[azar(op.cristales.length)],
+        p: [[R(-s, s), R(-s, s)], [R(-s, s), R(-s, s)], [R(-s, s), R(-s, s)]], vida: R(55, 95) };
+    });
+    const brillos = Array.from({ length: 70 }, () => {
+      const ang = R(0, Math.PI * 2), v = R(2, 11);
+      return { x: cx, y: cy, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: R(1, 3), f: R(0, 6), col: Math.random() < .5 ? "#ffffff" : "#ffd977", vida: R(40, 85) };
+    });
+    const lluvia = Array.from({ length: 170 }, () => ({
+      x: R(0, W), y: R(-H * .9, -10), vy: R(1.6, 3.6), fase: R(0, 6), vf: R(.03, .09), giro: R(0, 6), vg: R(-.06, .06),
+      tipo: Math.random() < .22 ? "copo" : Math.random() < .55 ? "cinta" : "punto", col: op.tono[azar(op.tono.length)], s: R(5, 11)
     }));
-    let t = 0;
+    let f = 0;
+    function estrellita(px, py, r, alpha, col) {
+      x.globalAlpha = alpha; x.fillStyle = col; x.beginPath();
+      x.moveTo(px, py - r * 2.4); x.lineTo(px + r * .5, py - r * .5); x.lineTo(px + r * 2.4, py); x.lineTo(px + r * .5, py + r * .5);
+      x.lineTo(px, py + r * 2.4); x.lineTo(px - r * .5, py + r * .5); x.lineTo(px - r * 2.4, py); x.lineTo(px - r * .5, py - r * .5); x.fill();
+    }
+    const claroCol = col => /^#f[0-9a-f]f[0-9a-f]f[0-9a-f]$/i.test(col) || col === "#ffffff";
     (function paso() {
-      x.clearRect(0, 0, c.width, c.height);
-      for (const p of ps) {
-        p.vy += .3; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
-        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.col; x.strokeStyle = "rgba(0,0,0,.08)";
-        x.beginPath(); p.forma ? x.arc(0, 0, p.r, 0, 7) : x.rect(-p.r, -p.r / 2, p.r * 2, p.r); x.fill(); x.stroke(); x.restore();
+      x.clearRect(0, 0, W, H); f++;
+      if (f < 22) {
+        const t = f / 22, g = x.createRadialGradient(cx, cy, 0, cx, cy, 80 + t * 260);
+        g.addColorStop(0, `rgba(255,255,255,${.95 * (1 - t)})`); g.addColorStop(.35, `rgba(255,244,214,${.5 * (1 - t)})`); g.addColorStop(1, "rgba(255,255,255,0)");
+        x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, W, H);
       }
-      if (++t < 260) requestAnimationFrame(paso); else x.clearRect(0, 0, c.width, c.height);
+      for (const [ini, dur, max, grosor, col] of [[0, 46, 330, 12, op.anillo], [7, 50, 260, 4, op.anillo2], [14, 54, 400, 2, op.anillo]]) {
+        const t = (f - ini) / dur; if (t <= 0 || t >= 1) continue;
+        const e = 1 - Math.pow(1 - t, 3);
+        x.globalAlpha = (1 - t) * .9; x.strokeStyle = col; x.lineWidth = grosor * (1 - t) + .5;
+        x.beginPath(); x.arc(cx, cy, 18 + e * max, 0, 7); x.stroke();
+      }
+      for (const p of cristales) {
+        if (f > p.vida) continue;
+        p.vy += .34; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.va;
+        const alpha = Math.min(1, (p.vida - f) / 25);
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.globalAlpha = alpha * .9;
+        x.fillStyle = p.col; x.beginPath(); x.moveTo(...p.p[0]); x.lineTo(...p.p[1]); x.lineTo(...p.p[2]); x.closePath(); x.fill();
+        x.globalAlpha = alpha; x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 1.2; x.stroke(); x.restore();
+      }
+      for (const b of brillos) {
+        if (f > b.vida) continue;
+        b.vx *= .94; b.vy = b.vy * .94 + .05; b.x += b.vx; b.y += b.vy; b.f += .3;
+        estrellita(b.x, b.y, b.r, Math.max(0, Math.sin(b.f)) * Math.min(1, (b.vida - f) / 20), b.col);
+      }
+      let vivos = 0;
+      if (f > 14) for (const q of lluvia) {
+        q.y += q.vy; q.fase += q.vf; q.giro += q.vg; q.x += Math.sin(q.fase) * 1.1;
+        if (q.y > H + 30) continue; vivos++;
+        if (q.y < -20) continue;
+        x.save(); x.translate(q.x, q.y); x.rotate(q.giro); x.globalAlpha = .95;
+        const borde = claroCol(q.col);
+        if (q.tipo === "copo") {
+          x.strokeStyle = op.copos || (borde ? "#bcd4f5" : q.col); x.lineWidth = 1.6; x.lineCap = "round";
+          for (let i = 0; i < 6; i++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, q.s); x.moveTo(0, q.s * .55); x.lineTo(q.s * .25, q.s * .8); x.moveTo(0, q.s * .55); x.lineTo(-q.s * .25, q.s * .8); x.stroke(); }
+        } else if (q.tipo === "cinta") {
+          x.scale(1, Math.cos(q.fase * 2)); x.fillStyle = q.col; x.fillRect(-q.s * .45, -q.s, q.s * .9, q.s * 2);
+          if (borde) { x.strokeStyle = "#d5dbe7"; x.lineWidth = 1; x.strokeRect(-q.s * .45, -q.s, q.s * .9, q.s * 2); }
+        } else {
+          x.fillStyle = q.col; x.beginPath(); x.arc(0, 0, q.s * .5, 0, 7); x.fill();
+          if (borde) { x.strokeStyle = "#d5dbe7"; x.lineWidth = 1; x.stroke(); }
+        }
+        x.restore();
+      }
+      x.globalAlpha = 1;
+      if (f < 30 || vivos > 0) requestAnimationFrame(paso); else x.clearRect(0, 0, W, H);
     })();
   }
 
@@ -290,23 +368,34 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
       burbujas(["#ffd1df", "#d6ecff", "#fff0b8", "#d4f5e2", "#e6dcff"]);
       $("rNombre").textContent = d.n;
       $("rEvento").textContent = d.e || "Navidad de Colores";
-      $("rColor").textContent = d.c;
-      $("rEmoji").textContent = emoji;
+      [...d.c].forEach((ch, i) => { const l = document.createElement("span"); l.className = "letra"; l.textContent = ch === " " ? "\u00a0" : ch; l.style.animationDelay = (1.05 + i * .06) + "s"; $("rColor").append(l); });
+      
       $("rLleva").textContent = "Trae " + (d.l || "bocaditos y un detalle para compartir") + " de color " + d.c.toLowerCase() + ".";
       const det = $("rDetalles");
-      for (const [ico, v] of [["📅", d.f], ["📍", d.p]]) if (v) { const s = document.createElement("span"); s.className = "chip"; s.textContent = ico + " " + v; det.append(s); }
+      for (const [ico, v] of [["cal", d.f], ["pin", d.p]]) if (v) { const s = document.createElement("span"); s.className = "chip"; const im = document.createElement("img"); im.className = "ico"; im.src = "ico/" + ico + ".webp"; im.alt = ""; s.append(im, v); det.append(s); }
       if (d.x) $("rMensaje").textContent = "“" + d.x + "”";
       const r = document.documentElement.style;
       r.setProperty("--c", fuerte); r.setProperty("--c2", suave);
       if (claro) r.setProperty("--cfuerte", "#3a3550");
       $("vistaRevela").classList.remove("oculto");
       const abrir = () => {
-        const g = $("globo"); if (g.classList.contains("reventado")) return;
-        g.classList.add("reventado"); $("toca").classList.add("oculto");
-        if (navigator.vibrate) navigator.vibrate(60);
-        $("salpica").classList.add("ya"); $("tinte").classList.add("ver");
-        burbujas([fuerte, suave, fuerte, "#ffffff"]);
-        setTimeout(() => { $("resultado").classList.add("ver"); confeti(claro ? [fuerte, "#f5c400", "#ff7aa2", "#4aa8ff", "#cfcfd8"] : [fuerte, fuerte, suave, "#ffffff", "#f5c400"]); }, 250);
+        const g = $("globo"); if (g.classList.contains("carga")) return;
+        g.classList.add("carga"); $("toca").classList.add("oculto");
+        if (navigator.vibrate) navigator.vibrate(25);
+        setTimeout(() => {
+          const img = g.querySelector(".esfera img").getBoundingClientRect();
+          g.classList.add("reventado");
+          if (navigator.vibrate) navigator.vibrate([45, 35, 90]);
+          estallido({
+            cx: img.left + img.width / 2, cy: img.top + img.height * .66,
+            cristales: ["#ffc2d6", "#ffd9b8", "#fff1a8", "#c6f2dc", "#c4e4ff", "#e0d2ff", "#ffffff"],
+            tono: claro ? ["#ffffff", "#e9edf5", "#cfd6e4", "#f2c14e", "#ffe7a3"] : [fuerte, mezclaColor(fuerte, "#ffffff", .3), mezclaColor(fuerte, "#ffffff", .55), mezclaColor(fuerte, "#000000", .15), "#f2c14e", "#ffffff"],
+            anillo: claro ? "#c9d1e2" : fuerte, anillo2: "#f2c14e"
+          });
+          $("halo").classList.add("ver");
+          burbujas([fuerte, mezclaColor(fuerte, "#ffffff", .5), "#ffffff", "#ffe9a8"]);
+          $("resultado").classList.add("ver");
+        }, 430);
       };
       $("globo").addEventListener("click", abrir);
       $("globo").addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") && abrir());
@@ -376,7 +465,7 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
       d.append(i, col, s); rs.append(d);
     });
   }
-  function mostrarEnviar(e) { $("pasoArmar").classList.add("oculto"); $("pasoEnviar").classList.remove("oculto"); $("resumen").classList.add("oculto"); $("btnVer").textContent = "👀 Ver qué color le tocó a cada uno"; pintar(e); }
+  function mostrarEnviar(e) { $("pasoArmar").classList.add("oculto"); $("pasoEnviar").classList.remove("oculto"); $("resumen").classList.add("oculto"); $("btnVer").textContent = "Ver qué color le tocó a cada uno"; pintar(e); }
 
   $("btnSortear").onclick = () => {
     const ps = leerNombres(), cs = leerColores();
@@ -393,12 +482,12 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
       return { n: p.n, t: p.t, c: bolsa[i], e: ev.e, link: base + "#" + cifrar(d) };
     });
     const estado = { lista, enviados: {} }; guardar(estado); mostrarEnviar(estado);
-    scrollTo({ top: 0, behavior: "smooth" }); toast("¡Colores repartidos! 🎉");
+    scrollTo({ top: 0, behavior: "smooth" }); toast("¡Colores repartidos!");
   };
   $("btnVer").onclick = () => {
     const r = $("resumen");
     if (r.classList.contains("oculto")) { if (!confirm("Vas a ver el color de cada invitado. ¿Mostrar?")) return; r.classList.remove("oculto"); $("btnVer").textContent = "🙈 Ocultar colores"; }
-    else { r.classList.add("oculto"); $("btnVer").textContent = "👀 Ver qué color le tocó a cada uno"; }
+    else { r.classList.add("oculto"); $("btnVer").textContent = "Ver qué color le tocó a cada uno"; }
   };
   $("btnNuevo").onclick = () => {
     if (!confirm("Se borrará el sorteo actual y los enlaces ya enviados no coincidirán con el nuevo. ¿Hacer uno nuevo?")) return;
