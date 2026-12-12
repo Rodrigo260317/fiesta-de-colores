@@ -350,7 +350,7 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
   $("colores").value = ["Rojo", "Amarillo", "Verde", "Azul", "Morado", "Naranja", "Rosado", "Blanco"].join("\n");
   $("nombres").addEventListener("input", contar); $("colores").addEventListener("input", contar); contar();
 
-  const mensajeWsp = p => `🎨 ¡Hola ${primerNombre(p.n)}! Ya tenemos tu color para la ${p.e || "Navidad de Colores"} 🎄\n\nAbre este enlace y descúbrelo:\n${p.link}\n\n🤫 ¡No le cuentes a nadie!`;
+  const mensajeWsp = p => `✨ ¡Hola ${primerNombre(p.n)}! Ya tenemos tu color para la ${p.e || "Navidad de Colores"} ✨\n\nAbre este enlace y descúbrelo:\n${p.link}\n\n❄ ¡No le cuentes a nadie! ❄`;
   const guardar = e => localStorage.setItem(GUARDADO, JSON.stringify(e));
 
   function pintar(estado) {
@@ -361,7 +361,7 @@ canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:5}
       if (p.t) { const sm = document.createElement("small"); sm.textContent = "+" + p.t; nom.append(sm); }
       const marcar = () => { estado.enviados[i] = true; guardar(estado); li.classList.add("enviado"); };
       const w = document.createElement("button"); w.className = "mini wsp"; w.textContent = "WhatsApp";
-      w.onclick = () => { window.open((p.t ? `https://wa.me/${p.t}` : "https://wa.me/") + "?text=" + encodeURIComponent(mensajeWsp(p)), "_blank"); marcar(); };
+      w.onclick = () => { window.open("https://api.whatsapp.com/send?" + (p.t ? "phone=" + p.t + "&" : "") + "text=" + encodeURIComponent(mensajeWsp(p)), "_blank"); marcar(); };
       const c = document.createElement("button"); c.className = "mini copiar"; c.textContent = "Copiar";
       c.onclick = async () => { try { await navigator.clipboard.writeText(mensajeWsp(p)); } catch { prompt("Copia el mensaje:", mensajeWsp(p)); } toast("Mensaje de " + primerNombre(p.n) + " copiado"); marcar(); };
       li.append(nom, w, c); ul.append(li);
